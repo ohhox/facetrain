@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1" />
+  <title>faceTrain — แอปฝึกกล้ามเนื้อปาก</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <template id="__bundler_thumbnail" data-bg-color="#2563EB">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <!-- soft circle backdrop -->
+      <circle cx="600" cy="400" r="280" fill="#ffffff" opacity="0.12"/>
+      <circle cx="600" cy="400" r="200" fill="#ffffff" opacity="0.18"/>
+      <!-- simple stylized face -->
+      <g transform="translate(600,400)">
+        <!-- head -->
+        <ellipse cx="0" cy="0" rx="150" ry="170" fill="#F4CBA8"/>
+        <!-- hair -->
+        <path d="M-145 -40 C -150 -150, -80 -190, 0 -188 C 80 -190, 150 -150, 145 -40 C 130 -70, 90 -80, 60 -60 C 30 -90, -30 -90, -60 -60 C -90 -80, -130 -70, -145 -40 Z" fill="#5C3A1E"/>
+        <!-- eyes -->
+        <ellipse cx="-50" cy="20" rx="14" ry="20" fill="#1A1A2E"/>
+        <ellipse cx="50"  cy="20" rx="14" ry="20" fill="#1A1A2E"/>
+        <!-- open mouth O -->
+        <ellipse cx="0" cy="100" rx="40" ry="48" fill="#3D1B1B"/>
+        <ellipse cx="0" cy="100" rx="40" ry="48" fill="none" stroke="#A85048" stroke-width="6"/>
+      </g>
+      <!-- title -->
+      <text x="600" y="700" font-family="system-ui, sans-serif" font-size="64" font-weight="800" text-anchor="middle" fill="#ffffff">faceTrain</text>
+      <text x="600" y="750" font-family="system-ui, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#ffffff" opacity="0.8">ฝึกกล้ามเนื้อปาก</text>
+    </svg>
+  </template>
+
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="mascot.jsx"></script>
+  <script type="text/babel" src="screens-main.jsx"></script>
+  <script type="text/babel" src="screens-session.jsx"></script>
+  <script type="text/babel" src="screens-progress.jsx"></script>
+  <script type="text/babel" src="screens-admin.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

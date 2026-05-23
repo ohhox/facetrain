@@ -1,0 +1,405 @@
+/* faceTrain — Mouth muscle training app for elderly */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand */
+  --blue-900: #0B2C6F;
+  --blue-800: #133D8F;
+  --blue-700: #1E50B5;
+  --blue-600: #2563EB;
+  --blue-500: #3B82F6;
+  --blue-400: #60A5FA;
+  --blue-200: #BFDBFE;
+  --blue-100: #DBEAFE;
+  --blue-50:  #EFF6FF;
+
+  /* Neutrals */
+  --ink-900: #0F172A;
+  --ink-700: #334155;
+  --ink-500: #64748B;
+  --ink-300: #CBD5E1;
+  --ink-200: #E2E8F0;
+  --ink-100: #F1F5F9;
+  --ink-50:  #F8FAFC;
+  --white:   #FFFFFF;
+
+  /* Semantic */
+  --green-500: #16A34A;
+  --green-100: #DCFCE7;
+  --yellow-500: #F59E0B;
+  --yellow-100: #FEF3C7;
+  --red-500: #DC2626;
+  --red-100: #FEE2E2;
+  --gold-500: #FBBF24;
+
+  /* Type */
+  --font-thai: 'Noto Sans Thai', 'IBM Plex Sans Thai', -apple-system, system-ui, sans-serif;
+
+  /* Radii */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.06);
+  --shadow-pop:  0 6px 24px rgba(37,99,235,0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #E8EEF7;
+  font-family: var(--font-thai);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+
+/* App page bg gradient subtle */
+.app-bg {
+  background: linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 35%, #FFFFFF 100%);
+  min-height: 100%;
+  width: 100%;
+}
+
+/* Headings */
+.h-page {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-900);
+  letter-spacing: -0.01em;
+}
+.h-section {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+.h-card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* Common cards */
+.card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+}
+
+.btn-primary {
+  height: 56px;
+  border-radius: 16px;
+  background: var(--blue-600);
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+  transition: transform .08s ease, box-shadow .15s ease;
+}
+.btn-primary:active { transform: translateY(1px); box-shadow: 0 2px 8px rgba(37,99,235,0.22); }
+
+.btn-secondary {
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--blue-700);
+  border: 1.5px solid var(--blue-200);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-danger {
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--red-500);
+  border: 1.5px solid #FCA5A5;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  color: #fff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+}
+.icon-btn.ghost {
+  background: #fff;
+  color: var(--blue-700);
+  border: 1px solid var(--ink-200);
+  box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+}
+
+/* Progress bars */
+.progress {
+  height: 8px;
+  background: var(--ink-100);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+  border-radius: inherit;
+  transition: width .35s ease;
+}
+
+/* Difficulty pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.pill.easy   { background: var(--green-100); color: #166534; }
+.pill.medium { background: var(--yellow-100); color: #854D0E; }
+.pill.hard   { background: var(--red-100); color: #991B1B; }
+
+/* Tap row */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Skeleton focus visual ring */
+.ring-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-300, #93C5FD);
+  opacity: 0.6;
+  animation: ringPulse 1.6s ease-out infinite;
+}
+@keyframes ringPulse {
+  0%   { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* Bottom nav */
+.bottom-nav {
+  background: #fff;
+  border-top: 1px solid var(--ink-200);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 6px 8px;
+}
+.bottom-nav button {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px 2px;
+  font-family: inherit;
+  color: var(--ink-500);
+  font-size: 12px;
+  font-weight: 600;
+}
+.bottom-nav button.active { color: var(--blue-600); }
+.bottom-nav button .ic { width: 26px; height: 26px; display: grid; place-items: center; }
+
+/* Headers in app */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 12px;
+}
+.app-header .back {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--ink-200);
+  display: grid; place-items: center;
+}
+.app-header .gear {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--ink-200);
+  display: grid; place-items: center;
+}
+
+/* Tag dots */
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  display: inline-block;
+}
+
+/* Avatar circle */
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--blue-100);
+  display: grid; place-items: center;
+  color: var(--blue-700);
+  font-weight: 700;
+}
+
+/* Speech bubble */
+.bubble {
+  background: #fff;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-700);
+  box-shadow: 0 4px 16px rgba(15,23,42,0.08);
+  position: relative;
+}
+.bubble.left::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 12px; height: 12px;
+  background: #fff;
+  box-shadow: -2px 2px 4px rgba(15,23,42,0.04);
+}
+
+/* Slide-in screen transitions */
+.screen { animation: screenIn .25s ease-out; }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Subtle bg shapes for character */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #DBEAFE 0%, rgba(219,234,254,0) 70%);
+  pointer-events: none;
+}
+
+/* Tabs for exercise filter */
+.tabs {
+  display: inline-flex;
+  background: var(--ink-100);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.tabs button {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+.tabs button.on {
+  background: #fff;
+  color: var(--blue-700);
+  box-shadow: 0 1px 3px rgba(15,23,42,0.08);
+}
+
+/* mascot wrapper bg */
+.mascot-stage {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EAF2FF 60%, #DCE7FA 100%);
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Audio wave pulse dots */
+.wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.wave span {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--blue-500);
+  animation: waveBeat 1.1s ease-in-out infinite;
+}
+.wave span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.wave span:nth-child(2) { height: 14px; animation-delay: 0.12s; }
+.wave span:nth-child(3) { height: 20px; animation-delay: 0.24s; }
+.wave span:nth-child(4) { height: 14px; animation-delay: 0.36s; }
+.wave span:nth-child(5) { height: 8px; animation-delay: 0.48s; }
+.wave span:nth-child(6) { height: 18px; animation-delay: 0.6s; }
+.wave span:nth-child(7) { height: 10px; animation-delay: 0.72s; }
+@keyframes waveBeat {
+  0%, 100% { transform: scaleY(0.4); }
+  50%      { transform: scaleY(1); }
+}
+
+/* Game-map path bg */
+.game-bg {
+  background:
+    radial-gradient(circle at 80% 10%, #BFDBFE 0%, rgba(191,219,254,0) 50%),
+    linear-gradient(180deg, #EEF6FF 0%, #D9E8FF 100%);
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Numbers like "8/10" */
+.bignum {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--blue-700);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animated wiggle for mascot subtle idle */
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.idle-bob { animation: idleBob 3s ease-in-out infinite; }
+
+/* Big confetti dot animation for complete screen */
+@keyframes pop {
+  0%   { transform: scale(0.7); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: pop .5s cubic-bezier(0.34,1.56,0.64,1) both; }

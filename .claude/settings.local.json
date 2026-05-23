@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /c/DEV/assapp/_design_extract)",
+      "Bash(cp \"/c/Users/wit00/.claude/projects/C--DEV-assapp/26ce7c60-bafd-4287-a6f8-3d4d2267d8fc/tool-results/webfetch-1779530008143-vut6cg.bin\" bundle.gz)",
+      "Bash(gunzip -f bundle.gz)",
+      "Bash(tar -xf bundle)",
+      "Bash(rm bundle *)",
+      "Bash(cp *)"
+    ]
+  }
+}
